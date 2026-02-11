@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content = ~{::main}, ourScript=~{::#approval-script}, title='Daftar Approval')}">
+
+<main>
+    <div th:switch="${approval.payload.payloadType}">
+        <div th:case="'LeaveApprovalPayload'" class="container">
+            <div class="container-header">
+                <h1 class="font-semibold text-xl">Detail Permohonan Cuti</h1>
+            </div>
+            <div class="container-body">
+
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <span class="font-semibold">Jenis Cuti:</span>
+                        <span th:text="${approval.payload.leaveRequest.leaveType}"></span>
+                    </div>
+                    <div>
+                        <span class="font-semibold">Durasi:</span>
+                        <span th:text="${approval.payload.leaveRequest.totalDays + ' hari'}"></span>
+                    </div>
+                    <div>
+                        <span class="font-semibold">Mulai:</span>
+                        <span th:text="${#temporals.format(approval.payload.leaveRequest.startDate,'dd-MMM-y')}"></span>
+                    </div>
+                    <div>
+                        <span class="font-semibold">Selesai:</span>
+                        <span th:text="${#temporals.format(approval.payload.leaveRequest.endDate, 'dd-MMM-y')}"></span>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="font-semibold">Alasan:</span>
+                        <p th:text="'Leave Reason: ' + ${approval.payload.leaveRequest.reason}">
+                        </p>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+        <div th:case="'OvertimeApprovalPayload'">
+            <p>Belum ada implementasi Overtime</p>
+        </div>
+        <div th:case="'ReimbursementApprovalPayload'">
+            <p>Belum ada implementasi Reimbursement</p>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="container-body">
+            <div class="mt-4">
+                <h3>Riwayat Approval</h3>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Step</th>
+                            <th>Aksi</th>
+                            <th>Oleh</th>
+                            <th>Catatan</th>
+                            <th>Waktu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="h : ${approval.histories}">
+                            <td th:text="${h.stepOrder}"></td>
+                            <td th:text="${h.action}"></td>
+                            <td th:text="${h.actualApprover.fullname}"></td>
+                            <td th:text="${h.note}"></td>
+                            <td th:text="${#temporals.format(h.createdAt, 'dd MMM yyyy HH:mm')}"></td>
+                        </tr>
+
+                        <tr th:if="${approval.histories.isEmpty()}">
+                            <td colspan="5">Belum ada aksi</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4" th:if="${approval.capability}">
+        <div class="container-body">
+            <div>
+                <form th:action="@{/approval/{id}/action(id=${approval.instance.id})}" method="post">
+
+                    <div class="mb-2">
+                        <textarea name="note" placeholder="Catatan / alasan (wajib jika reject)"
+                            class="w-full form-control"></textarea>
+                        <span th:if="${error}" th:text="${error}" class="text-red-500"></span>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="submit" name="action"
+                            th:value="${T(net.sf.hannah.appnana.etc.ApprovalAction).APPROVED}" class="btn btn-primary">
+                            Approve
+                        </button>
+
+                        <button type="submit" name="action"
+                            th:value="${T(net.sf.hannah.appnana.etc.ApprovalAction).REJECTED}" class="btn btn-danger">
+                            Reject
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- OPTIONAL SCRIPT -->
+<script id="approval-script" type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        console.log("Halaman Approval dimuat...");
+    });
+</script>
+
+</html>

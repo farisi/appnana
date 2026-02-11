@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{::#my-script}, title='Form Cuti')}">
+<main>
+    <div class="container">
+        <div class="container-header">
+            <h1 class="page-title">Buat Form Cuti Pegawai</h1>
+            <a th:href="@{/leaves/request}" class="btn btn-primary">Daftar Cuti</a>
+        </div>
+        <div class="container-body">
+            <form th:action="@{/leaves/request}" method="post" th:object="${leaveRequest}">
+                <div class="form-group">
+                    <label class="ml-2 label-control">Pegawai</label>
+                    <select name="employeeId" class="form-control">
+                        <option value="">Pilih Pegawai</option>
+                        <option th:each="emp : ${employees}" th:value="${emp.id}" th:text="${emp.fullname}">
+                        </option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="startDate" class="label-control ml-2">Mulai</label>
+                    <input type="date" class="form-control" th:field="*{startDate}">
+                    <span class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}"></span>
+                </div>
+                <div class="form-group">
+                    <label for="endDate" class="label-control ml-2">Sampai</label>
+                    <input type="date" class="form-control" th:field="*{endDate}">
+                    <span class="error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></span>
+                </div>
+                <div class="my-3  text-center sm:text-end ">
+                    <a th:href="@{/leaves}" class="btn btn-danger"><i class="fa fa-close"></i> Batal</a>
+                    <button class="btn btn-primary"><i class="fa fa-save"></i> Simpan</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</main>
+<th:block id="my-script"></th:block>
+
+</html>

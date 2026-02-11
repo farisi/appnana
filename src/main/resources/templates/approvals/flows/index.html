@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content = ~{::main}, ourScript=~{::#approval-script}, title='Daftar Approval')}">
+
+<main>
+    <div class="container">
+        <!-- HEADER -->
+        <a th:href="@{/settings/approval/flow/create}" class="btn-mobile btn-primary">Tambah
+            Aliran <i class="fa fa-plus"></i></a>
+        <div class="container-header">
+            <h1 class="font-semibold text-xl">Daftar Arus Persetujuan</h1>
+            <a th:href="@{/settings/approval/flow/create}" class="btn btn-primary">Tambah
+                Aliran <i class="fa fa-plus"></i></a>
+        </div>
+
+        <!-- ALERT SUCCESS -->
+        <div class="bg-green-200 text-green-900 py-2 px-4 mb-6 rounded" th:if="${success}" th:text="${success}">
+        </div>
+
+        <!-- TABLE DESKTOP -->
+        <div class="container-body overflow-x-auto">
+            <table class="table table-striped w-full">
+                <thead>
+                    <tr>
+                        <th class="border border-white py-3">No</th>
+                        <th class="border border-white py-3">Nama Flow</th>
+                        <th class="border border-white py-3">Entiti Tipe</th>
+                        <th class="border border-white py-3 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item,i : ${items}">
+                        <td th:text="${i.count}"></td>
+                        <td th:text="${item.flowName}"></td>
+                        <td th:text="${item.entityType}"></td>
+                        <td class="px-4 py-2 text-center">
+                            <a th:href="@{/settings/approval/flow/{id}/steps(id=${item.id})}"
+                                class="btn-sm btn-danger"><i class="fa fa-gear"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- MOBILE CARD VIEW -->
+            <div th:each="item, i : ${items}" class="bg-white p-4 my-4 rounded-lg shadow-md md:hidden lg:hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <div>
+                        <span class="font-bold text-lg" th:text="${item.flowName}"></span>
+                        <p class="text-sm text-gray-600" th:text="${item.entityType}"></p>
+                    </div>
+                    <div class="flex gap-1">
+                        <a class="bg-green-600 text-white px-2 py-1 rounded">
+                            <i class="fa fa-check"></i>
+                        </a>
+                        <a class="bg-red-600 text-white px-2 py-1 rounded">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-600">
+                    <div>
+                        <span class="font-semibold">Periode: </span>
+                        <span></span>
+                    </div>
+                    <div>
+                        <span class="font-semibold">Status: </span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</main>
+
+<!-- OPTIONAL SCRIPT -->
+<script id="approval-script" type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        console.log("Halaman Approval dimuat...");
+    });
+</script>
+
+</html>

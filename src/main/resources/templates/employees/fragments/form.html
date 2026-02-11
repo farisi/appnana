@@ -1,0 +1,138 @@
+<div th:fragment="employeeForm">
+    <div class="mb-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="cols-span-1 md:col-span-1">
+            <label for="fullname" class="form-label">Nama Lengkap</label>
+            <input type="text" class="w-full rounded-lg border px-3 py-2" th:field="*{fullname}">
+            <span class="error" th:if="${#fields.hasErrors('fullname')}" th:errors="*{fullname}"></span>
+        </div>
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">NIK</label>
+            <input th:field="*{nik}" class="w-full rounded-lg border px-3 py-2">
+            <span th:if="${#fields.hasErrors('nik')}" th:errors="*{nik}" class="error">
+        </div>
+        <div class="cols-span-1 md:col-span-1">
+            <label for="email" class="form-label">Email</label>
+            <input type="text" class="w-full rounded-lg border px-3 py-2" th:field="*{email}">
+            <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+        </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Alamat</label>
+            <input type="text" class="w-full rounded-lg border px-3 py-2" th:field="*{address}">
+        </div>
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Tempat Lahir</label>
+            <input type="text" class="w-full rounded-lg border px-3 py-2" th:field="*{birthplace}">
+            <span class="error" th:if="${#fields.hasErrors('birthplace') }" th:errors="*{birthplace}"></span>
+        </div>
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Tanggal
+                Lahir</label>
+            <input type="date" class="w-full rounded-lg border px-3 py-2" th:field="*{dob}">
+            <span class="error" th:if="${#fields.hasErrors('dob')}" th:errors="*{dob}"></span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b-gray-300 mb-6">
+
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">No Telpon</label>
+            <input type="text" class="w-full rounded-lg border px-3 py-2" th:field="*{phone}">
+            <span class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+        </div>
+
+        <div class="cols-span-1 md:col-span-1">
+            <div class="cols-span-1 md:col-span-1">
+                <p class="form-label">Jenis Kelamin</p>
+                <div th:each="status : ${T(net.sf.hannah.appnana.etc.Sex).values()}" class="form-check">
+                    <input type="radio" th:field="*{sex}" th:id="${status}" th:value="${status}"
+                        class="form-check-input" />
+                    <label th:for="${status}" th:text="${status}" class="form-check-label"></label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Status Kawin</label>
+            <select id="my-select" th:field="*{maritalStatus}"
+                class="block w-full px-3 py-2  bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                <option value="">Pilih Opsi</option>
+                <option th:each="status : ${T(net.sf.hannah.appnana.etc.MaritalStatus).values()}" th:value="${status}"
+                    th:text="${status}">
+                </option>
+            </select>
+            <span class=" error" th:if="${#fields.hasErrors('maritalStatus')}" th:errors="*{maritalStatus}"></span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 ">
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Status Pegawai</label>
+            <select th:field="*{employeeStatus}"
+                class="block w-full px-3 py-2  bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                <option value="">Pilih Opsi</option>
+                <option th:each="item,i : ${T(net.sf.hannah.appnana.etc.EmployeeStatus).values()}" th:value="${item}"
+                    th:text="${item}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('employeeStatus')}" th:errors="*{employeeStatus}">Pilih salah
+                satu status
+                pegawai!</span>
+
+        </div>
+        <div class="cols-span-1 md:col-span-1">
+            <label for="lastname" class="form-label">Tanggal Bergabung</label>
+            <input type="date" class="w-full rounded-lg border px-3 py-2" th:field="*{joinAt}">
+            <span class="error" th:if="${#fields.hasErrors('joinAt')}" th:errors="*{joinAt}"></span>
+        </div>
+        <div class="flex flex-col spaye-y-2">
+            <div class="flex items-center space-x-2">
+                <div class="flex-grow">
+                    <label for="lastname" class="form-label">Departemen</label>
+                    <select id="department" th:field="*{department}"
+                        class="block w-full px-3 py-2  bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        <option value="">Pilih Opsi</option>
+                        <option th:each="item : ${divItems}" th:value="${item.id}" th:text="${item.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <button id="open-modal-department"
+                    class="flex-shrink-0 mt-6 px-4 py-2 text-white bg-green-600 rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                    <i class="fa fa-plus text-xl"></i>
+                </button>
+            </div>
+            <div><span class="error" th:if="${#fields.hasErrors('department') }" th:errors="*{department}">pesan
+                    error</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 border-b-gray-300 mb-6">
+
+
+        <div class="flex flex-col space-y-2">
+            <div class="flex items-end space-x-2">
+                <div class="flex-grow">
+                    <label for="position" class="block text-sm font-medium mb-1">Posisi</label>
+                    <select id="position" th:field="*{position}"
+                        class="block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        <option value="">Pilih Opsi</option>
+                        <option th:each="item : ${posItems}" th:value="${item.id}" th:text="${item.name}">
+                        </option>
+                    </select>
+                </div>
+                <button id="open-modal-position"
+                    class="flex-shrink-0 px-4 py-2 text-white bg-green-600 rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                    <i class="fa fa-plus text-xl"></i>
+                </button>
+            </div>
+            <div>
+                <span class="error" th:if="${#fields.hasErrors('position')}" th:errors="*{position}">Kamu
+                    harus memilih salah satu opsi</span>
+            </div>
+        </div>
+
+    </div>
+</div>

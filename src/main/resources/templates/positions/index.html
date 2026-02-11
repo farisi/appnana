@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{:: #pos-script}, title='Daftar Posisi')}">
+
+<main>
+    <div class="container">
+        <a th:href="@{positions/create}" class="btn-mobile btn-primary">Tambah
+            Posisi <i class="fa fa-plus"></i></a>
+        <div class="container-header ">
+            <h1 class="font-semibold text-xl" th:text="${title}"></h1>
+            <a th:href="@{/positions/create}" class="btn btn-primary">Tambah Posisi <i class="fa fa-plus"></i></a>
+        </div>
+
+        <div class="bg-green-200 text-green-900 py-2 px-4 mb-6 rounded-md" th:if="${success}" th:text="${success}">
+            Test pesan berhasil
+        </div>
+
+        <div class="bg-red-200 text-red-900 py-2 px-4 mb-6 rounded-md" th:if="${fail}" th:text="${fail}">
+            pesan error
+        </div>
+
+        <div class="container-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr class="shadow shadow-green-300 border-1 border-white">
+                        <th class="">No</th>
+                        <th class="px-4 border border-white py-3 text-white" th:text="#{column.name}">Nama</th>
+                        <th class="px-4 border border-white py-3 text-white" th:text="#{column.description}">Keterangan
+                        </th>
+                        <th class="px-4 border border-white py-3 text-white" th:text="#{column.action}">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item,i : ${items}">
+                        <td class=" px-2" th:text="${i.count}"></td>
+                        <td class=" py-2 px-2" th:text="${item.name}">Salman</td>
+                        <td class=" py-2 px-2" th:text="${item.description}">Salman</td>
+                        <td class="text-right  space-x-1 px-2">
+                            <a th:href="@{/positions/{id}(id=${item.id})}" class="btn-sm btn-warning">
+                                <i class="fa fa-file-edit"></i>
+                            </a>
+                            <a href="" th:onclick="'clickDelete(' + ${item.id} + '); return false;'"
+                                class="btn-sm btn-danger">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                            <form method="post" th:id="'delpos-' + ${item.id}"
+                                th:action="@{/positions/{id}(id=${item.id})}">
+                                <input type="hidden" name="_method" value="DELETE">
+                            </form>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:each="item,i : ${items}" class="bg-white p-4 my-4 rounded-lg shadow-md md:hidden lg:hidden">
+
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-lg" th:text="${item.name}"></span>
+                    <div class="flex gap-1">
+                        <a th:href="@{/positions/{id}(id=${item.id})}" class="btn-sm btn-warning">
+                            <i class="fa fa-file-edit"></i>
+                        </a>
+                        <a href="#" class="btn-sm btn-danger"
+                            th:onclick="'clickDelete(' + ${item.id} + '); return false;'">
+                            <i class="fa fa-trash"></i>
+                        </a>
+
+                        <form method="post" th:id="'delpos-' + ${item.id}"
+                            th:action="@{/positions/{id}(id=${item.id})}">
+                            <input type="hidden" name="_method" value="DELETE">
+                        </form>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-600">
+                    <span class="font-semibold">Keterangan:</span>
+                    <span th:text="${item.description}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block id="pos-script">
+    <script>
+        function clickDelete(posId) {
+            event.preventDefault();
+            const myPosForm = document.getElementById('delpos-' + posId);
+            if (confirm(" Apakah kamu yakin ingin menghapus data ini?")) {
+                myPosForm.submit();
+            }
+        }
+    </script>
+</th:block>
+
+</html>

@@ -1,0 +1,44 @@
+<th:block th:fragment="formContract">
+    <input type="hidden" th:field="*{employeeId}">
+    <div class="form-group">
+        <label for="startDate" class="ml-5 label-control peer-focus:block ">Mulai Pada</label>
+        <div class="md:w-7xl w-full  relative md:static lg:static sm:static">
+            <input type="date" class="form-control peer" id="startDate" name="startDate"
+                th:value="*{#temporals.format(startDate, 'yyyy-MM-dd')}">
+            <label for="startDate" class="label-float">Mulai Pada</label>
+            <span class="error" th:if="${#fields.hasErrors('startDate')}" th:errors="*{startDate}">Tanggal mulai tidak
+                boleh kosong!</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="endDate" class="ml-5 label-control peer-focus:block">Berakhir Pada</label>
+        <div class="md:w-7xl w-full relative md:static lg:static sm:static">
+            <input type="date" class="form-control peer" id="endDate" name="endDate"
+                th:value="*{#temporals.format(endDate, 'yyyy-MM-dd')}">
+            <label for="endDate" class="label-float">Berakhir Pada</label>
+            <span class="error" th:if="${#fields.hasErrors('endDate')}" th:errors="*{endDate}"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="ct" class="label-control ml-5 peer-focus:block">Jenis Kontrak</label>
+        <div class="md:w-7xl w-full relative md:static lg:static sm:static">
+            <select id="ct" class="form-control md:w-7xl w-full" th:field="*{ct}">
+                <option value="">Silah Pilih Opsi</option>
+                <option th:each="status : ${T(net.sf.hannah.appnana.etc.ContractType).values()}" th:value="${status}"
+                    th:text="${status}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('ct')}" th:errors="*{ct}"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="salary" class="label-control ml-5 peer-focus:block">Gaji Pokok</label>
+        <div class="md:w-7xl w-full relative sm:static md:static lg:static">
+            <input type="number" class="form-control" min="2000000" step="100000" th:field="*{salary}">
+            <label for="salary" class="label-float">Gaji Pokok</label>
+            <span class="error" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></span>
+        </div>
+    </div>
+</th:block>

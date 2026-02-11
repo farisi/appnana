@@ -1,0 +1,26 @@
+<th:block th:fragment="positionForm">
+    <div class="flex justify-between gap-2 mb-8 sm:mb-2">
+        <label for="name" class="text-green-900 py-2 md:w-64 hidden sm:block">Nama</label>
+        <div class="w-full relative sm:static ">
+            <input th:field="*{name}" class="border border-green-700 px-3 py-2 rounded-md w-full peer">
+            <label for="name" class="absolute left-3 top-2 peer-focus:-top-6">Nama</label>
+            <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+        </div>
+
+    </div>
+    <div class="form-group">
+        <label class="text-green-900 py-2 md:w-64 hidden sm:block">Pegawai</label>
+        <select name="positionLevel" class="form-control">
+            <option value="">Pilih Level</option>
+            <option th:each="emp : ${T(net.sf.hannah.appnana.etc.PositionLevel).values()}" th:value="${emp}"
+                th:text="${emp}">
+            </option>
+        </select>
+    </div>
+    <div class="sm:flex justify-between gap-2 mb-2 relative">
+        <label for="description" class="text-green-900 py-2 md:w-64 hidden sm:block">Keterangan</label>
+        <textarea th:field="*{description}" class="border border-green-700 rounded-md w-full px-3 py-2 peer"></textarea>
+        <label for="description"
+            class="absolute left-1 peer-focus:-top-6 sm:hidden mb:hidden lg:hidden">Keterangan</label>
+    </div>
+</th:block>

@@ -1,0 +1,20 @@
+<div th:fragment="flowForm">
+    <div class="mb-3">
+        <label for="name">Nama</label>
+        <input type="text" th:field="*{flowName}" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="entity_type">Jenis Entitas</label>
+        <select th:field="*{entityType}" class="form-control">
+            <option value="">Silahkan Pilih</option>
+            <option th:each="tipe : ${T(net.sf.hannah.appnana.etc.ApprovalEntityType).values()}" th:value="${tipe}"
+                th:text="${tipe}"></option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="description">Keterangan</label>
+        <textarea th:field="*{description}" id="description" class="border form-control"></textarea>
+    </div>
+</div>

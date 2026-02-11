@@ -1,0 +1,1 @@
+ALTER TABLE approval_histories ADD COLUMN responded_at TIMESTAMP;

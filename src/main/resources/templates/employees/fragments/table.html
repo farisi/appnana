@@ -1,0 +1,57 @@
+<table th:fragment="employeeTable" class="table table-striped">
+    <thead>
+        <tr class="">
+            <th>No</th>
+            <th>Nama</th>
+            <th>Email</th>
+            <th>No HP</th>
+            <th>JK</th>
+            <th>Jabatan</th>
+            <th>Departemen</th>
+            <th>Akun</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="e,i : ${items.content}">
+            <td class="" th:text="${i.count}"></td>
+            <td th:text="${e.fullname}"></td>
+
+            <td th:text="${e.email}"></td>
+            <td th:text="${e.phone}"></td>
+            <td th:text="${e.sex}"></td>
+            <td th:text="${e.position.name}"></td>
+            <td th:text="${e.department.name}"></td>
+            <td>
+                <span th:if="${e.user != null}" title="sudah ada akun"
+                    class="inline-block bg-green-100 text-green-700 text-xs px-2 py-1 rounded">
+                    ✅
+                </span>
+                <span th:if="${e.user == null}" title="belum ada akun"
+                    class="inline-block bg-red-100 text-red-700 text-xs px-2 py-1 rounded">
+                    🔒
+                </span>
+            </td>
+            <td class="px-4 py-2 text-center">
+                <div class="flex justify-start gap-2">
+                    <a th:href="@{/employees/{id}(id=${e.id})}" class="btn-sm btn-info">
+                        <i class="fa fa-search"></i>
+                    </a>
+                    <a th:href="@{/employees/{id}/edit(id=${e.id})}" class="btn-sm btn-warning">
+                        <i class="fa fa-file-edit"></i>
+                    </a>
+                    <a href="#" class="btn-sm btn-danger">
+                        <i class="fa fa-trash"></i>
+                    </a>
+                    <a th:if="${e.user == null}" th:href="@{/employees/{id}/create-account(id=${e.id})}"
+                        class="bg-green-500 text-white px-2 py-1 rounded"
+                        th:onclick="'createAccount(' + ${e.id} +'); return false;'">
+                        <i class="fa fa-user-plus"></i>
+                    </a>
+                    <form th:id="'f-'+${e.id}" th:action="@{/employees/{id}/create-account(id=${e.id})}" method="POST">
+                    </form>
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>

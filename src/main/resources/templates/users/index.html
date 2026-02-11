@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content = ~{::main},ourScript=~{:: #dev-script}, title='Daftar Pengguna')}">
+
+<main>
+    <div class="container">
+        <a class="w-full block md:hidden lg:hidden btn-mobile btn-primary">Tambah
+            Pengguna <i class="fa fa-plus"></i></a>
+
+
+        <div class="container-header">
+            <h1 class="font-semibold text-xl">Daftar Pengguna</h1>
+            <a th:href="@{/users/create}" class="btn btn-primary">Tambah
+                Pengguna <i class="fa fa-plus"></i></a>
+        </div>
+
+        <div class="bg-green-200 text-green-900 py-2 px-4 mb-6" th:if="${success}" th:text="${success}">
+            Test pesan berhasil
+        </div>
+
+        <div class="container-body  overflow-x-auto">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th class="border border-white py-3">No</th>
+                        <th class="border border-white py-3">Nama</th>
+                        <th class="border border-white py-3">Email</th>
+                        <th class="border border-white py-3">Expired</th>
+                        <th class="border border-white py-3">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each=" item,i: ${items}">
+                        <td th:text="${i.count}" class=" py-2 px-2  ">1</td>
+                        <td th:text="${item.name}" class=" py-2 px-2"></td>
+                        <td th:text="${item.email}" class=" py-2 px-2"></td>
+                        <td class="py-2 px-2" th:text="${#temporals.format(item.expiredAt,'dd-MMM-y')}"></td>
+                        <td class="px-2 text-right space-x-2">
+                            <a th:href="@{/users/{id}(id=${item.id})}" class="btn-sm btn-warning">
+                                <i class="fa fa-file-edit"></i>
+                            </a>
+                            <a href="" class="btn-sm btn-danger">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:each="item,i : ${items}" class="bg-white p-4 my-4 rounded-lg shadow-md md:hidden lg:hidden">
+
+                <div class="flex justify-between items-center mb-2">
+                    <span class="font-bold text-lg" th:text="${item.name}"></span>
+                    <div class="flex gap-1">
+                        <a th:href="@{/users/{id}(id=${item.id})}" class="bg-yellow-300 px-2 py-1 rounded">
+                            <i class="fa fa-file-edit"></i>
+                        </a>
+                        <a href="#" class="bg-red-600 text-white px-2 py-1 rounded">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-600">
+                    <span class="font-semibold">Keterangan:</span>
+                    <span th:text="${item.email}"></span>
+                </div>
+            </div>
+
+            <div class="flex flex-row justify-between mt-4 gap-1" th:if="${items.totalPages > 1}">
+                <span class="ml-2 font-semibold py-2">
+                    Menampilkan [[${items.size}]] dari [[${items.totalElements}]] total data
+                </span>
+
+                <div class="flex flex-row py-2 gap-1">
+                    <div class="border border-green-700 px-2 py-2 rounded-sm">
+                        <a th:href="@{/employees(page=0)}" th:unless="${items.first}"
+                            class="font-semibold block h-full">
+                            &lt; Sebelumnya
+                        </a>
+                        <span th:if="${items.first}" class="font-semibold block h-full text-gray-600">
+                            &lt; Sebelumnya
+                        </span>
+                    </div>
+
+                    <a th:href="@{/employees(page=${i})}" th:each="i : ${#numbers.sequence(0, items.totalPages - 1)}"
+                        th:class="'px-3 py-2 font-bold block h-full border border-green-800' + ${items.number==i ? ' bg-green-500 text-white' : 'bg-white text-green-700'}"
+                        th:text="${i+1}">
+                    </a>
+
+                    <div class="border border-green-700 px-2 py-2 rounded-sm">
+                        <a th:href="@{/employees(page=${items.totalPages - 1})}" th:unless="${items.last}"
+                            class="font-semibold block h-full">
+                            Selanjutnya &gt;
+                        </a>
+                        <span th:if="${items.last}" class="font-semibold block h-full text-gray-600">
+                            Selanjutnya &gt;
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{:: #dev-script}, title='Daftar Pegawai')}">
+
+<body>
+    <main>
+        <div class="container">
+            <a th:href="@{/employees/create}" class="btn-mobile btn-primary">Tambah
+                Pegawai <i class="fa fa-plus"></i></a>
+
+            <div class="container-header">
+                <h1 class="page-title">Daftar Pegawai</h1>
+                <a th:href="@{/employees/create}" class="btn btn-primary">Tambah
+                    Pegawai <i class="fa fa-plus"></i></a>
+            </div>
+
+            <div class="alert alert-success" th:if="${success}" th:text="${success}">
+                Test pesan berhasil
+            </div>
+
+            <div class="alert alert-danger" th:if="${fail}" th:text="${fail}">
+                pesan error
+            </div>
+
+
+            <div class="container-body overflow-x-auto">
+                <div th:insert="~{/employees/fragments/table :: employeeTable}"></div>
+                <!-- tampilan mobile -->
+                <div th:insert="~{/employees/fragments/list :: employeeList}"></div>
+
+                <div class="flex flex-row justify-between mt-4 gap-1" th:if="${items.totalPages > 1}">
+                    <span class="ml-2 font-semibold py-2">
+                        Menampilkan [[${items.size}]] dari [[${items.totalElements}]] total data
+                    </span>
+
+                    <div class="flex flex-row py-2 gap-1">
+                        <div class="border border-green-700 px-2 py-2 rounded-sm">
+                            <a th:href="@{/employees(page=0)}" th:unless="${items.first}"
+                                class="font-semibold block h-full">
+                                &lt; Sebelumnya
+                            </a>
+                            <span th:if="${items.first}" class="font-semibold block h-full text-gray-600">
+                                &lt; Sebelumnya
+                            </span>
+                        </div>
+
+                        <a th:href="@{/employees(page=${i})}"
+                            th:each="i : ${#numbers.sequence(0, items.totalPages - 1)}"
+                            th:class="'px-3 py-2 font-bold block h-full border border-green-800' + ${items.number==i ? ' bg-green-500 text-white' : 'bg-white text-green-700'}"
+                            th:text="${i+1}">
+                        </a>
+
+                        <div class="border border-green-700 px-2 py-2 rounded-sm">
+                            <a th:href="@{/employees(page=${items.totalPages - 1})}" th:unless="${items.last}"
+                                class="font-semibold block h-full">
+                                Selanjutnya &gt;
+                            </a>
+                            <span th:if="${items.last}" class="font-semibold block h-full text-gray-600">
+                                Selanjutnya &gt;
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+    <th:block id="dev-script">
+        <script>
+            function createAccount(employeeId) {
+                event.preventDefault();
+                const myForm = document.getElementById('f-' + employeeId);
+                myForm.submit();
+            }
+        </script>
+    </th:block>
+</body>
+
+</html>

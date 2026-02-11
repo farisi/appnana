@@ -1,0 +1,50 @@
+{
+    "content": [
+        {
+            "id": 11,
+            "firstname": "Amir",
+            "lastname": "Khan",
+            "nik": "",
+            "email": "",
+            "phone": "",
+            "address": "",
+            "joinAt": "2008-01-01",
+            "createdAt": "2025-09-04T10:00:00",
+            "updatedAt": "2025-09-04T10:00:00"
+        },
+        {
+            "id": 12,
+            "firstname": "Aminta",
+            "lastname": "Bachan",
+            "nik": "",
+            "email": "",
+            "phone": "",
+            "address": "",
+            "joinAt": "2008-01-01",
+            "createdAt": "2025-09-04T10:00:00",
+            "updatedAt": "2025-09-04T10:00:00"
+        }
+    ],
+    "pageable": {
+        "pageNumber": 0,
+        "pageSize": 2,
+        "sort": {
+            "sorted": true,
+            "unshorted": false,
+            "empty": false
+        }
+    },
+    "totalPages": 2,
+    "totalElements": 12,
+    "last": true,
+    "size": 10,
+    "number": 1,
+    "sort": {
+        "shorted": true,
+        "unshorted": false,
+        "empty": false
+    },
+    "numberOfElements": 2,
+    "first": false,
+    "empty": false
+}

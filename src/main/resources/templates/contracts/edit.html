@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments\layout :: layout(content=~{::main}, ourScript=~{:: #myscript}, title='Tambah Kontrak')}">
+<main>
+    <div class="container">
+        <div class="container-header">
+            <h1 class="page-title">
+                Edit Kontrak
+            </h1>
+            <a th:href="@{/employees/{id}(id=${contract.employeeId})}" class="btn btn-primary">Daftar Kontrak <i
+                    class="fa fa-list"></i></a>
+        </div>
+        <div class="container-body">
+            <form method="post"
+                th:action="@{/employees/{employeeId}/contracts/{id}(employeeId=${contract.employeeId},id=${contract.id})}"
+                th:object="${contract}" class="py-5">
+                <input type="hidden" name="_method" value="PATCH">
+
+                <th:block th:insert="~{contracts/form :: formContract}"></th:block>
+
+                <div class="my-3  text-center sm:text-end ">
+                    <a href="" class="btn btn-danger ">Batal</a>
+                    <button class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+<th:block id="myscript">
+
+</th:block>
+
+</html>

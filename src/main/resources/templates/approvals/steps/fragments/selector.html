@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+<th:block th:fragment="selector">
+
+    <div class="mb-3" th:if="${approvalType.name() == 'POSITION'}">
+        <label>Position</label>
+        <select name="approvalRef" class="form-control">
+            <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.name}"></option>
+        </select>
+    </div>
+
+    <div class="mb-3" th:if="${approvalType.name() == 'DIVISION_HEAD'}">
+        <label>Department</label>
+        <select name="approvalRef" class="form-control">
+            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+        </select>
+    </div>
+
+    <div class="mb-3" th:if="${approvalType.name() == 'DIRECT_MANAGER'}">
+        <label>Department</label>
+        <select name="approvalRef" class="form-control">
+            <option th:each="d : ${departments}" th:value="${d.id}" th:text="${d.name}"></option>
+        </select>
+    </div>
+
+    <div class="mb-3" th:if="${approvalType.name() == 'USER'}">
+        <label>Employee</label>
+        <select name="approvalRef" class="form-control">
+            <option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.fullname}"></option>
+        </select>
+    </div>
+
+</th:block>
+
+</html>

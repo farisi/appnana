@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="https://www.thymeleaf.org/extras/spring-security"
+  th:fragment="layout (content,ourScript, title)" lang="id">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="_csrf" th:content="${_csrf.token}">
+  <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
+
+  <link rel="shortcut icon" type="image/x-icon" th:href="@{/images/favicon.png}">
+  <title th:text="${title} ? 'Appnana :: ' + ${title} : 'Appnana'">Human Resource Management</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide">
+  <link th:href="@{/webjars/font-awesome/6.5.1/css/all.min.css}" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+
+  <script type="importmap">
+    {
+      "imports": {
+        "lit": "https://esm.sh/lit@3.1.2",
+        "lit/decorators.js": "https://esm.sh/lit/decorators.js@3.1.2"
+      }
+    }
+    </script>
+</head>
+
+<body class="app app-sea">
+
+  <aside id="sidebar" class="sidemenu">
+
+    <div class="flex flex-col flex-grow">
+
+      <div class="text-xl font-bold py-4 pl-3 uppercase md:border-b lg:border-b border-b-green-900 mb-5"
+        th:text="${@environment.getProperty('spring.application.name')}">Human Resource</div>
+
+      <nav class="flex flex-col flex-grow">
+
+        <a href="/" class="sidemenu-item" th:classappend="${currentUri=='/' ? 'active' : ''}">
+          <div class="w-8 flex justify-center">
+            <i class="fa fa-home"></i>
+          </div>
+          <span>Dashboard</span>
+        </a>
+        <a href="" th:href="@{/employees}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/employees') ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fa-solid fa-user-group"></i></div>
+          <span th:text="#{menu.employee}">Daftar Pegawai</span>
+        </a>
+        <a th:href="@{/departments}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/departments') ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fa fa-building"></i></div>
+          <span th:text="#{menu.department}">Daftar
+            Departemen</span>
+        </a>
+        <a th:href="@{/positions}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/positions') ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fa fa-solid fa-user-group"></i></div> <span
+            th:text="#{menu.position}">Daftar
+            Posisi</span>
+        </a>
+        <a href="" th:href="@{/users}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/users') ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fa fa-user"></i></div>
+          <span th:text="#{menu.user}">Daftar Pengguna</span>
+        </a>
+        <a href="/groups" th:href="@{/groups}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/groups') ? 'active' : ''}">
+          <div class="w-8 flex justify-center">
+            <i class="fa fa-user-group"></i>
+          </div>
+          <span th:text="#{menu.group}">Daftar Group</span>
+        </a>
+        <a href="" th:href="@{/leaves/request}" class="sidemenu-item"
+          th:classappend="${currentUri.startsWith('/leaves') ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fa-solid fa-person-walking-arrow-right"></i></div>
+          <span th:text="#{menu.leave}">Daftar Cuti</span>
+        </a>
+        <a href="" class="sidemenu-item" th:classappend="${currentUri=='/leaves/create' ? 'active' : ''}">
+          <div class="w-8 flex justify-center"><i class="fas fa-skating"></i></div>
+          <span>Buat Form Cuti Pegawai</span>
+        </a>
+      </nav>
+    </div>
+  </aside>
+
+  <div id="sidebar-overlay"
+    class="fixed inset-0 bg-black opacity-0 transition-opacity duration-300 z-30 hidden md:hidden">
+  </div>
+
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="bg-white shadow-md p-4 flex items-center justify-between z-50">
+      <button id="sidebar-toggle" class="md:hidden p-2 rounded-md hover:bg-gray-200 transition">
+        <i class="fa fa-bars text-gray-700"></i>
+      </button>
+      <div class="page-title border-2" th:text="${title}">title</div>
+      <div class="flex items-center space-x-4">
+        <a th:href="@{/inbox}" class="p-2 rounded-full text-yellow-600 hover:bg-yellow-200 transition duration-200">
+          <i class="fa fa-envelope"></i>
+        </a>
+        <a href="" class="p-2 rounded-full text-yellow-600 hover:bg-yellow-200 transition duration-200">
+          <i class="fa fa-bell"></i>
+        </a>
+        <div id="user-dropdown-container" class="relative">
+          <button id="user-dropdown-button" class="flex items-center gap-2">
+            <span class="md:inline hidden font-semibold" th:text="${#authentication.principal.fullname}">Nama
+              Saya</span>
+            <i class="fa fa-angle-down transform transition duration-200"></i>
+          </button>
+          <div id="right-dropdown-menu" class="absolute right-0 mt-2 hidden w-48 rounded-md bg-white shadow-lg py-1">
+            <a th:href="@{/my-profile}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-700">Profile</a>
+            <a th:href="@{/settings/approval/flow}"
+              class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-700">Setting</a>
+            <div class="border-t border-gray-200 my-1"></div>
+            <a th:href="@{/logout}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-green-700"
+              onclick="clickLogout(this);">Logout</a>
+            <form th:action="@{/logout}" method="post" id="myformlogout"></form>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="flex-1 px-2 py-7 lg:px-6 md:px-6 overflow-y-auto">
+      <div th:replace="${content}"></div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50">
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js"></script>
+  <script>
+
+    const sidebar = document.getElementById('sidebar');
+    const toggleButton = document.getElementById('sidebar-toggle');
+
+
+    toggleButton.addEventListener('click', () => {
+      // Menghapus atau menambahkan kelas untuk menggeser sidebar
+      sidebar.classList.toggle('-translate-x-full');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dropdownButton = document.getElementById('user-dropdown-button');
+      const dropdownMenu = document.getElementById('right-dropdown-menu');
+      const dropdownIcon = dropdownButton.querySelector('i.fa-angle-down');
+      const overlay = document.getElementById('sidebar-overlay');
+
+      if (sidebar && toggleButton && overlay) {
+
+        const toggleSidebar = () => {
+          // Menggunakan kelas 'open' seperti yang didefinisikan di CSS sumber (.sidemenu.open)
+          sidebar.classList.toggle('open');
+
+          // Mengelola visibilitas overlay
+          if (sidebar.classList.contains('open')) {
+            overlay.classList.remove('hidden');
+            setTimeout(() => {
+              // Tampilkan overlay dengan opacity
+              overlay.classList.add('opacity-50');
+            }, 10);
+          } else {
+            // Sembunyikan overlay
+            overlay.classList.remove('opacity-50');
+            // Tunggu transisi selesai sebelum menambahkan 'hidden'
+            setTimeout(() => {
+              overlay.classList.add('hidden');
+            }, 300);
+          }
+        };
+
+        // Buka/Tutup saat tombol menu diklik
+        toggleButton.addEventListener('click', toggleSidebar);
+
+        // Tutup saat overlay diklik
+        overlay.addEventListener('click', toggleSidebar);
+      }
+
+
+      // Mengelola dropdown saat tombol diklik
+      dropdownButton.addEventListener('click', (event) => {
+        event.stopPropagation(); // Mencegah event menyebar ke dokumen
+        dropdownMenu.classList.toggle('hidden');
+
+        // Mengubah rotasi ikon panah
+        if (dropdownMenu.classList.contains('hidden')) {
+          dropdownIcon.classList.remove('rotate-180');
+        } else {
+          dropdownIcon.classList.add('rotate-180');
+        }
+      });
+
+      // Sembunyikan dropdown saat klik di luar menu atau tombol
+      document.addEventListener('click', (event) => {
+        console.log(event.target);
+        if (!dropdownButton.contains(event.target) && !dropdownMenu.contains(event.target)) {
+          dropdownMenu.classList.add('hidden');
+          dropdownIcon.classList.remove('rotate-180');
+        }
+      });
+    });
+
+    function clickLogout(e) {
+      event.preventDefault();
+      const myFormLogout = document.getElementById('myformlogout');
+      myFormLogout.submit();
+    }
+
+    // untuk memastikan htmx memproses elemen baru setiap kali lit mengrendernya
+    document.addEventListener('htmx:afterProcessNode', (event) => {
+
+    })
+
+    document.body.addEventListener('htmx:configRequest', (evt) => {
+      evt.detail.headers['X-CSRF-TOKEN'] = document.querySelector('meta[name="_csrf"]').content;
+    });
+  </script>
+
+  <th:block th:replace="${ourScript} ?: ~{}"></th:block>
+
+</body>
+
+</html>

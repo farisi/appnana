@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{:: #my-script}, title='Detail Kelompok')}">
+<main>
+
+    <div class="container">
+        <a th:href="@{/groups}" class="btn-mobile btn-primary">Daftar Kelompok</a>
+        <div class="container-header">
+            <h1 class="page-title">Permisi Untuk Kelompok [[${group.displayName}]]</h1>
+            <a th:href="@{/groups}" class="btn btn-primary">Daftar Kelompok</a>
+        </div>
+        <div class="container-body">
+            <a class="btn-sm bg-green-400 text-white" id="addPermission" th:data-id="${group.id}"
+                th:href="@{/api/groups/{groupId}/permissions(groupId=${group.id})}"> <i class="fa fa-plus"></i></a>
+            <table class="table table-striped mt-4" id="detailTable">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Permisi</th>
+                        <th>Nama</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    <tr th:each="item, i : ${group.roles}">
+                        <td th:text="${i.count}"></td>
+                        <td th:text="${item.name}"></td>
+                        <td th:text="${item.displayName}"></td>
+                        <td>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:insert="~{/groups/modal :: permissionModal}" class="w-full"></div>
+</main>
+
+<th:block id="my-script">
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const token = document.querySelector("meta[name='_csrf']").getAttribute("content");
+            const header = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+
+            const btnAddPermission = document.getElementById("addPermission")
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const saveOptionBtn = document.getElementById('save-option-btn');
+            const cancelBtn = document.getElementById('cancel-btn');
+            const addModal = document.getElementById('add-modal');
+            const permissionTable = document.getElementById("permissionTable");
+            const modalErrorMessage = document.getElementById('modal-error-message');
+
+
+            const permissionBody = document.getElementById('permissionBody');
+            const searchPermission = document.getElementById('searchPermission');
+            const paginationInfo = document.getElementById('pagination-info');
+            const prevPageBtn = document.getElementById('prevPage');
+            const nextPageBtn = document.getElementById('nextPage');
+
+            let currentPage = 0;
+            let pageSize = 5; // tampilkan 5 data per halaman
+            let allPermissions = [];           // semua data dari server
+            let filteredPermissions = [];      // data hasil search
+            let selectedPermissions = new Set(); // simpan ID yang dicentang user
+            let groupIdGlobal = null;
+
+            function openModal(event) {
+                event.preventDefault();
+                const groupId = event.currentTarget.getAttribute('data-id');
+                addModal.classList.remove('hidden');
+                loadPermissions(groupId, 0, pageSize);
+            }
+
+            function closeModal() {
+                addModal.classList.add('hidden');
+                permissionBody.innerHTML = '';
+            }
+
+            function showModalError(message) {
+                modalErrorMessage.classList.remove('hidden');
+                modalErrorMessage.querySelector('span').textContent = message;
+            }
+
+            btnAddPermission.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            cancelBtn.addEventListener('click', closeModal);
+
+            const loadPermissions = (id) => {
+                groupIdGlobal = id
+                fetch("/api/groups/" + groupIdGlobal + "/permissions", {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        [header]: token
+                    }
+                })
+                    .then(response => {
+                        if (!response.ok) {
+                            // Handle server-side errors (e.g., 400 Bad Request, 500 Server Error)
+                            throw new Error('Terjadi kesalahan saat mengambil data permisi');
+                        }
+                        return response.json(); // Assumes the server returns JSON
+                    })
+                    .then(data => {
+                        allPermissions = data;
+                        filteredPermissions = data;
+                        currentPage = 0;
+                        renderPermissionTable();
+                    })
+                    .catch(error => {
+                        // Handle network errors or errors from the .then() block
+                        console.log(" error ", error);
+                        showModalError(error.message);
+                        // You can display an error message to the user here
+                    });
+            }
+
+            const renderPermissionTable = () => {
+                permissionBody.innerHTML = "";
+                const start = currentPage * pageSize;
+                const end = start + pageSize;
+                const currentData = filteredPermissions.slice(start, end);
+
+                currentData.forEach(item => {
+                    const tr = document.createElement('tr');
+                    const checked = selectedPermissions.has(item.id) ? 'checked' : '';
+                    tr.innerHTML = `
+                        <td><input type="checkbox" class="permissionCheckbox" value="${item.id}" ${checked}></td>
+                        <td>${item.name}</td>
+                        <td>${item.displayName}</td>
+                        <td>${item.description ?? ''}</td>
+                    `;
+                    permissionBody.appendChild(tr);
+                })
+
+                const totalPages = Math.ceil(filteredPermissions.length / pageSize);
+                paginationInfo.textContent = `Halaman ${currentPage + 1} dari ${totalPages} (${filteredPermissions.length} data)`;
+
+                prevPageBtn.disabled = currentPage === 0;
+                nextPageBtn.disabled = currentPage + 1 >= totalPages;
+
+                // Event listener checkbox setiap render ulang tabel
+                document.querySelectorAll('.permissionCheckbox').forEach(checkbox => {
+                    checkbox.addEventListener('change', (e) => {
+                        const id = parseInt(e.target.value);
+                        if (e.target.checked) {
+                            selectedPermissions.add(id);
+                        } else {
+                            selectedPermissions.delete(id);
+                        }
+                    });
+                });
+            }
+            prevPageBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderPermissionTable();
+                }
+            });
+
+            nextPageBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(filteredPermissions.length / pageSize);
+                if (currentPage + 1 < totalPages) {
+                    currentPage++;
+                    renderPermissionTable();
+                }
+            });
+
+            searchPermission.addEventListener('input', (e) => {
+                const q = e.target.value.toLowerCase();
+                filteredPermissions = allPermissions.filter(item =>
+                    item.name.toLowerCase().includes(q) ||
+                    (item.description ?? '').toLowerCase().includes(q)
+                );
+                currentPage = 0;
+                renderPermissionTable();
+            });
+
+            btnAddPermission.addEventListener('click', (event) => {
+                event.preventDefault();
+                const groupId = event.target.getAttribute('data-id');
+                document.getElementById('add-modal').classList.remove('hidden');
+                loadPermissions(groupId);
+            });
+
+            const save = () => {
+                const checkedBoxes = document.querySelectorAll('.perm-check:checked');
+                const selectedIds = Array.from(selectedPermissions);
+
+                if (selectedIds.length === 0) {
+                    alert('Silakan pilih minimal satu permission.');
+                    return;
+                }
+
+                const groupId = groupIdGlobal;
+                fetch("/api/groups/" + groupId + "/permissions",
+                    {
+                        method: "PATCH",
+                        headers: {
+                            'Content-Type': 'application/json',
+                            [header]: token
+                        },
+                        body: JSON.stringify(selectedIds)
+                    }
+                ).then(response => {
+                    if (!response.ok) {
+                        // Handle server-side errors (e.g., 400 Bad Request, 500 Server Error)
+                        throw new Error('Terjadi kesalahan saat mengambil data permisi');
+                    }
+                    return response.json(); // Assumes the server returns JSON
+                })
+                    .then(data => {
+                        data.roles.forEach((p, i) => {
+                            row = "<tr>";
+                            row += "<td>" + (i + 1) + "</td>"
+                            row += "<td>" + p.name + "</td>";
+                            row += "<td>" + p.displayName + "</td>"
+                            row += "<td></td>";
+                            row += "</tr>";
+                            document.querySelector("#detailTable > tbody").innerHTML += row;
+                        })
+                        document.getElementById('add-modal').classList.add('hidden');
+                        selectedPermissions.clear();
+                    })
+                    .catch(error => {
+                        // Handle network errors or errors from the .then() block
+                        console.log(" error ", error);
+                        showModalError(error.message);
+                        // You can display an error message to the user here
+                    });
+            }
+            cancelBtn.addEventListener('click', () => {
+                document.getElementById('add-modal').classList.add('hidden');
+            });
+            closeModalBtn.addEventListener('click', () => {
+                document.getElementById('add-modal').classList.add('hidden');
+            });
+            saveOptionBtn.addEventListener("click", save);
+
+        })
+    </script>
+</th:block>
+
+</html>

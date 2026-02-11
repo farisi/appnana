@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main},ourScript=~{::#dev-script},title='Penambahan Pegawai')}">
+
+<body>
+    <main>
+        <div class="container">
+            <a th:href="@{/employees}" class=" btn-mobile btn-primary">Daftar
+                Pegawai <i class="fa fa-list"></i></a>
+            <div class="container-header">
+                <h1 class="page-title">Penambahan Pegawai</h1>
+                <a th:href="@{/employees}" class="btn btn-primary">Daftar
+                    Pegawai <i class="fa fa-list"></i></a>
+            </div>
+
+
+            <div class="container-body">
+                <div class="alert alert-danger" th:if="${fail}" th:text="${fail}">
+
+                </div>
+
+                <form th:action="@{/employees}" method="post" th:object="${employee}">
+
+                    <th:block th:insert="~{/employees/fragments/form :: employeeForm}"></th:block>
+                    <div>
+                        <label for="isCreateUser">Buat akun?</label>
+                        <input type="checkbox" th:field="*{isCreateUser}">
+                    </div>
+                    <div class="my-3">
+                        <a href="" class="btn btn-danger ">Batal</a>
+                        <button class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div th:insert="~{/employees/fragments/modal :: hrmodal}"></div>
+    </main>
+    <th:block id="dev-script">
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+
+                const token = document.querySelector("meta[name='_csrf']").getAttribute("content");
+                const header = document.querySelector("meta[name='_csrf_header']").getAttribute("content");
+
+                const openModalBtn = document.getElementById('open-modal-department');
+                const openModalPositionBtn = document.getElementById('open-modal-position');
+
+                const closeModalBtn = document.getElementById('close-modal-btn');
+                const closeModalPosition = document.getElementById('close-modal-position')
+                const saveOptionBtn = document.getElementById('save-option-btn');
+                const savePositionBtn = document.getElementById('save-position-btn')
+                const cancelBtn = document.getElementById('cancel-btn');
+                const cancelPositionBtn = document.getElementById('cancel-position')
+
+                const addModal = document.getElementById('add-modal');
+                const positionModal = document.getElementById('position-modal');
+                const newOptionInput = document.getElementById('new-option-input');
+                const positionName = document.getElementById('position-name')
+                const positionLevel = document.getElementById("position-level");
+                const mySelect = document.getElementById('department');
+                const positionSelect = document.getElementById('position');
+                const modalHeader = document.getElementById('modal-header')
+                const modalPositionHeader = document.getElementById('modal-position-header');
+                const devDescInput = document.getElementById('dev-desc-name');
+                const positionDesc = document.getElementById('position-desc')
+
+                const modalErrorMessage = document.getElementById('modal-error-message');
+                const positionErrorMessage = document.getElementById('position-error-message');
+
+                // Fungsi untuk menampilkan modal
+                function openModal(event) {
+                    event.preventDefault();
+                    addModal.classList.remove('hidden');
+                    newOptionInput.focus();
+                }
+
+                function openModalPosition(event) {
+                    event.preventDefault();
+                    positionModal.classList.remove('hidden')
+                    positionName.focus();
+                }
+
+                // Fungsi untuk menyembunyikan modal
+                function closeModal() {
+                    addModal.classList.add('hidden');
+                    newOptionInput.value = '';
+                    devDescInput.value = ''; // Mengosongkan input
+                }
+
+                function closePositionModal() {
+                    positionModal.classList.add('hidden');
+                    positionName.value = '';
+                    positionDesc.value = '';
+                }
+
+                function showModalError(message) {
+                    modalErrorMessage.classList.remove('hidden');
+                    modalErrorMessage.querySelector('span').textContent = message;
+                }
+
+                function showModalPositionError(message) {
+                    positionErrorMessage.classList.remove('hidden');
+                    positionErrorMessage.querySelector('span').textContent = message;
+                }
+
+                // Fungsi untuk menyimpan opsi baru
+                function saveOption() {
+                    const newValue = newOptionInput.value.trim();
+                    const levelValue = newOptionInput.value.trim();
+                    const keterangan = devDescInput.value.trim();
+
+
+                    if (newValue) {
+                        const departmentData = {
+                            name: newValue,
+                            desc: keterangan
+                        };
+
+                        fetch('/api/departments', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                [header]: token
+                            },
+                            body: JSON.stringify(departmentData)
+                        })
+                            .then(response => {
+                                if (!response.ok) {
+                                    // Handle server-side errors (e.g., 400 Bad Request, 500 Server Error)
+                                    throw new Error('Terjadi kesalahan saat menyimpan departemen.');
+                                }
+                                return response.json(); // Assumes the server returns JSON
+                            })
+                            .then(data => {
+                                const newOption = document.createElement('option');
+                                newOption.value = data.id;
+                                newOption.textContent = data.name;
+                                newOption.selected = true;
+                                mySelect.appendChild(newOption);
+                                closeModal();
+                            })
+                            .catch(error => {
+                                // Handle network errors or errors from the .then() block
+                                console.log(error);
+                                showModalError(error.message);
+                                // You can display an error message to the user here
+                            });
+
+                    } else {
+                        showModalError("Nama departemen tidak boleh kosong.");
+                        return
+                    }
+                }
+
+                function savePositionOption() {
+                    const newValue = positionName.value.trim();
+                    const keterangan = positionDesc.value.trim();
+                    const level = positionLevel.value.trim();
+
+                    if (newValue) {
+                        const positionData = {
+                            name: newValue,
+                            positionLevel: level,
+                            description: keterangan
+                        };
+
+                        fetch('/api/positions', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                [header]: token
+                            },
+                            body: JSON.stringify(positionData)
+                        })
+                            .then(response => {
+                                if (!response.ok) {
+                                    // Handle server-side errors (e.g., 400 Bad Request, 500 Server Error)
+                                    throw new Error('Terjadi kesalahan saat menyimpan departemen.');
+                                }
+                                return response.json(); // Assumes the server returns JSON
+                            })
+                            .then(data => {
+                                const newOption = document.createElement('option');
+                                newOption.value = data.id
+                                newOption.textContent = data.name;
+                                newOption.selected = true;
+                                positionSelect.appendChild(newOption);
+                                console.log(" data ", data);
+                                closePositionModal();
+                            })
+                            .catch(error => {
+                                // Handle network errors or errors from the .then() block
+                                console.log(error);
+                                showModalPositionError(error.message);
+                                // You can display an error message to the user here
+                            });
+
+                    } else {
+                        showModalPositionError("Nama departemen tidak boleh kosong.");
+                        return
+                    }
+                }
+
+                // Event Listeners
+                openModalBtn.addEventListener('click', openModal);
+                openModalPositionBtn.addEventListener('click', openModalPosition)
+                closeModalBtn.addEventListener('click', closeModal);
+                cancelBtn.addEventListener('click', closeModal);
+                closeModalPosition.addEventListener('click', closePositionModal)
+                cancelPositionBtn.addEventListener('click', closePositionModal)
+                saveOptionBtn.addEventListener('click', saveOption);
+                savePositionBtn.addEventListener('click', savePositionOption)
+
+                // Menutup modal saat klik di luar area modal
+                addModal.addEventListener('click', (event) => {
+                    if (event.target === addModal) {
+                        closeModal();
+                    }
+                });
+
+                positionModal.addEventListener('click', (event) => {
+                    if (event.target == positionModal) {
+                        closePositionModal();
+                    }
+                })
+
+                // Menutup modal saat tombol Esc ditekan
+                document.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && !addModal.classList.contains('hidden')) {
+                        closeModal();
+                        closePositionModal();
+                    }
+                });
+            });
+        </script>
+    </th:block>
+</body>
+
+</html>

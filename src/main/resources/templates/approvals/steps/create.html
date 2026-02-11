@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main},ourScript=~{::#dev-script},title='Penambahan Setting Flow')}">
+
+<body>
+    <main>
+        <div class="container">
+            <a th:href="@{/settings/approval/flow/{id}/steps(id=${flowId})}" class=" btn-mobile btn-primary">Daftar
+                Langkah Persetujuan<i class="fa fa-list"></i></a>
+            <div class="container-header">
+                <h1 class="page-title">Setting Jenjang Persetuan</h1>
+                <a th:href="@{/settings/approval/flow/{id}/steps(id=${flowId})}" class="btn btn-primary">Daftar Langkah
+                    Persetujuan <i class="fa fa-list"></i></a>
+            </div>
+
+
+            <div class="container-body">
+                <div class="alert alert-danger" th:if="${fail}" th:text="${fail}">
+
+                </div>
+
+                <form th:action="@{/settings/approval/flow/{id}/steps(id=${flowId})}" method="post"
+                    th:object="${approvalStep}">
+
+                    <th:block th:insert="~{/approvals/steps/fragments/form :: flowForm}"></th:block>
+
+                    <div class="my-3">
+                        <a href="" class="btn btn-danger ">Batal</a>
+                        <button class="btn btn-primary">Simpan</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div th:insert="~{/employees/fragments/modal :: hrmodal}"></div>
+    </main>
+    <th:block id="dev-script">
+        <script>
+
+        </script>
+    </th:block>
+</body>
+
+</html>

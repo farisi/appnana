@@ -1,0 +1,33 @@
+<div th:fragment="employeeList" class="block md:hidden mb-8">
+    <div th:each="employee : ${items.content}" class="bg-white p-4 my-4 rounded-lg shadow-md"
+        th:unless="${items.empty}">
+
+        <div class="flex justify-between items-center mb-2">
+            <span class="font-bold text-lg" th:text="${employee.fullname}"></span>
+            <div class="flex gap-1">
+                <a th:href="@{/employees/{id}(id=${employee.id})}" class="bg-blue-500 px-2 py-1 rounded  text-white">
+                    <i class="fa fa-search"></i>
+                </a>
+                <a th:href="@{/employees/{id}/edit(id=${employee.id})}" class="bg-yellow-300 px-2 py-1 rounded">
+                    <i class="fa fa-file-edit"></i>
+                </a>
+                <a href="#" class="bg-red-600 text-white px-2 py-1 rounded">
+                    <i class="fa fa-trash"></i>
+                </a>
+                <a th:if="${employee.user == null}" th:href="@{/employees/{id}/create-account(id=${employee.id})}"
+                    class="bg-green-500 text-white px-2 py-1 rounded"
+                    th:onclick="'createAccount(' + ${employee.id} +'); return false;'">
+                    <i class="fa fa-user-plus"></i>
+                </a>
+                <form th:id="'f-'+${employee.id}" th:action="@{/employees/{id}/create-account(id=${employee.id})}"
+                    method="POST">
+                </form>
+            </div>
+        </div>
+
+        <div class="text-sm text-gray-600">
+            <span class="font-semibold">Tanggal Bergabung:</span>
+            <span th:text="${#temporals.format(employee.joinAt, 'dd-MMM-yyyy')}"></span>
+        </div>
+    </div>
+</div>

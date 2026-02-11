@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{:: #my-script}, title='Halaman Telarang')}">
+<main>
+    <div class="p-5 bg-white rounded-md shadow-sm">
+        <p> Klik <a th:href="@{/}" class="p-2 border bg-green-200 border-green-700 text-white ">disini</a>
+            untuk
+            kembali ke dashboard</p>
+    </div>
+</main>
+
+</html>

@@ -1,0 +1,17 @@
+package net.sf.hannah.appnana.etc;
+
+public enum PermissionType {
+    SUPER_ACT,
+    EMPLOYEE_VIEW,
+    EMPLOYEE_CREATE,
+    EMPLOYEE_EDIT,
+    EMPLOYEE_DELETE,
+    USER_VIEW,
+    USER_CREATE,
+    USER_EDIT,
+    USER_DELETE,
+    LEAVE_REQUEST_VIEW,
+    LEAVE_REQUEST_CREATE,
+    LEAVE_REQUEST_EDIT,
+    LEAVE_REQUEST_DELETE
+}

@@ -1,0 +1,33 @@
+<div th:fragment="flowForm">
+
+
+    <input type="hidden" th:field="*{flowId}">
+
+    <div class="mb-3">
+        <label for="stepOrder">Langkah</label>
+        <input type="number" th:field="*{stepOrder}" class="form-control" min="1" max="3">
+        <span class="error" th:if="${#fields.hasErrors('stepOrder')}" th:errors="*{stepOrder}"></span>
+    </div>
+
+    <div class="md-3">
+        <label for="approvalType">Tipe Approval</label>
+        <select th:field="*{approvalType}" class="form-control" hx-get="/approval-type/selector" hx-trigger="change"
+            hx-vals="js:{approvalType: this.value}" hx-target="#selector-container" hx-swap="innerHTML">
+            <option value="">Silahkan pilih</option>
+            <option th:each="item : ${T(net.sf.hannah.appnana.etc.ApprovalType).values()}" th:value="${item}"
+                th:text="${item}"></option>
+
+        </select>
+    </div>
+
+
+
+    <div id="selector-container">
+        <!-- Akan diisi fragment HTMX -->
+    </div>
+
+    <div class="mb-3">
+        <label for="desc">Keterangan</label>
+        <textarea th:field="*{desc}" id="desc" class="border form-control"></textarea>
+    </div>
+</div>

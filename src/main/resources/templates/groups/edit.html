@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{:: main}, ourScript=~{:: #dev-script}, title='Ubah Group')}">
+<main>
+    <div class="container">
+
+        <a th:href="@{/groups}" class="btn-mobile btn-primary">Daftar
+            Group <i class="fa fa-list"></i></a>
+        <div class="container-header">
+            <h1 class="page-title">Ubah Group</h1>
+            <a th:href="@{/groups}" class="btn btn-primary">Daftar
+                Group <i class="fa fa-list"></i></a>
+        </div>
+
+        <div class="container-body">
+            <div class="bg-red-200 text-red-900 py-2 px-4 mb-6" th:if="${fail}" th:text="${fail}">
+
+            </div>
+
+            <form th:action="@{/groups/{id}(id=${group.id})}" method="post" th:object="${group}" class="py-5">
+
+                <input type="hidden" name="_method" value="PATCH">
+                <input type="hidden" th:field="*{id}" />
+
+                <th:block th:insert="~{groups/form :: groupForm}" />
+
+                <div class="my-3  text-center sm:text-end">
+
+                    <a th:href="@{/departments/create}" class="w-full sm:w-64 btn btn-danger mb-2"><i
+                            class="fa fa-close"></i>
+                        Batal</a>
+                    <button class="w-full sm:w-64 btn btn-primary mb-2"><i class="fa fa-save"></i>
+                        Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+</html>

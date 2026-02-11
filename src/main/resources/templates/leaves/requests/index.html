@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main},ourScript=~{:: #leave-script},title='Daftar Cuti Pegawai')}">
+<main>
+    <div class="container">
+        <div class="container-header">
+            <h1 class="page-title" th:text="${title}"></h1>
+            <a th:href="@{/leaves/request/create}" class="btn btn-primary">Isi
+                Form Cuti
+                <i class="fa-solid fa-person-walking-arrow-right"></i></a>
+        </div>
+
+
+        <div class="container-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Pegawai</th>
+                        <th>Mulai</th>
+                        <th>Berakhir</th>
+                        <th th:text="#{column.amount_of_days}">Jumlah Hari</th>
+                        <th th:text="#{column.leave_type}">Jenis Cuti</th>
+                        <th>Status</th>
+                        <th>#</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item, i : ${items}">
+                        <td th:text="${i.count}"></td>
+                        <td th:text="${item.employee.fullname}">Nama pegawai</td>
+                        <td th:text="${#temporals.format(item.startDate,'dd-MMM-yyyy')}">Mulai</td>
+                        <td th:text="${#temporals.format(item.endDate,'dd-MMM-yyyy')}">Berakhir</td>
+                        <td th:text="${item.totalDays}"></td>
+                        <td th:text="${item.attendanceStatus}">Jenis Cuti</td>
+                        <td th:text="${item.approvalStatus}"></td>
+                        <td class="px-4 py-2 text-center">
+                            <a th:href="@{/leaves/request/{id}(id=${item.employee.id})}" class="btn-sm btn-info">
+                                <i class="fa fa-search"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</html>

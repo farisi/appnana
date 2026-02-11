@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@source "../templates/**/*.html";
+@source "../static/js/**/*.js";
+@import "./sea.css";
+@import "./leaf.css";
+
+.app {
+    @apply flex h-screen overflow-hidden;
+}
+
+.error {
+    @apply text-red-900 font-medium;
+}
+
+
+.btn-mobile {
+    @apply border  py-3  font-semibold rounded-md px-3 text-center md:hidden lg:hidden w-full block
+}
+
+.btn {
+    @apply border  py-3  font-semibold rounded-md px-3 text-center inline-block min-w-40;
+}
+
+.btn-lg {
+    @apply min-w-64;
+}
+
+.btn-sm {
+    @apply  border py-1 font-semibold rounded-md px-2 text-center;
+}
+
+.btn-danger {
+    @apply bg-gradient-to-b from-red-700 to-red-500 border-red-300 text-white shadow-md shadow-red-700;
+}
+
+.btn-warning {
+    @apply bg-gradient-to-b from-yellow-700 to-yellow-500 border-yellow-300 text-white shadow-md shadow-yellow-700;
+}
+
+.btn-info {
+    @apply bg-gradient-to-b from-blue-700 to-blue-500 border-blue-300 text-white shadow-md shadow-blue-700;
+}
+
+.alert {
+    @apply mx-4 py-2 px-4 mb-6 rounded-lg;
+}
+
+.alert-danger {
+     @apply bg-red-200 text-red-900
+}
+
+.alert-success {
+    @apply bg-green-200 text-green-900;
+}
+
+h1.page-title {
+    @apply text-xl font-semibold;
+}
+
+div.page-title {
+    @apply text-2xl font-bold  antialiased leading-relaxed
+}
+
+.container-header {
+    @apply p-2 hidden md:flex lg:flex justify-between mb-6;
+}
+.container-body {
+     @apply py-5 px-2
+}
+
+.form-control {
+    @apply border  px-3 py-2 rounded-md w-full;
+}
+
+.sidemenu {
+    @apply fixed top-0 left-0 z-40 h-screen w-64
+           bg-gray-800 text-white /* Tambahkan styling default agar terlihat */
+           py-4 shadow-xl 
+           transition-transform duration-300; /* Kunci untuk animasi */
+
+    /* KONDISI DEFAULT (MOBILE): Sembunyikan sidebar ke kiri */
+    @apply -translate-x-full; 
+    
+    /* KONDISI DESKTOP (MD): Tampilkan sidebar dan ubah ke posisi relative */
+    @apply md:relative md:flex md:translate-x-0; 
+}
+
+/* Tambahkan kelas yang akan digunakan JS untuk menampilkan */
+.sidemenu.open {
+    @apply translate-x-0; /* Ganti -translate-x-full dengan translate-x-0 */
+}
+
+.sidemenu-item {
+    @apply flex items-center gap-2 py-2 px-3 rounded-lg;
+}
+
+.table {
+    @apply hidden md:table lg:table table-auto w-full;
+}
+
+.table tr td {
+    @apply border-2 border-white px-2;
+}
+
+.table thead tr {
+    @apply shadow shadow-green-300 border-b-1 border-white;
+}
+
+.table thead tr th {
+    @apply px-4 border border-white py-3 text-white;
+}
+
+.table tbody tr {
+    @apply border border-white hover:bg-gray-50 ;
+}
+
+form {
+    @apply text-black;
+}
+
+
+.form-group {
+    @apply md:flex lg:flex justify-between gap-2 mb-6 md:mb-2 lg:mb-2 sm:mb-2;
+}
+
+.label-control {
+    @apply text-green-900 py-2 md:w-64 hidden md:block lg:block;
+}
+
+.label-float {
+    @apply absolute text-sm text-gray-500 transition-all duration-300 
+                  left-3 top-2 pointer-events-none 
+                  peer-focus:-top-5 
+                  peer-focus:left-0 
+                  peer-focus:text-green-900 
+                  peer-focus:text-sm;
+}
+
+.form-control {
+    @apply border border-gray-500  px-3 py-2 rounded-md w-full;
+}

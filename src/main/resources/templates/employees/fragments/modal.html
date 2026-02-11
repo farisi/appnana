@@ -1,0 +1,81 @@
+<div th:fragment="hrmodal">
+    <div id="add-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-gray-900 bg-opacity-50">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm mx-4">
+            <div id="modal-header" class="flex justify-between items-center border-b pb-2">
+                <h3 class="text-lg font-semibold text-gray-800">Tambah Departemen</h3>
+                <button id="close-modal-btn" class="text-gray-400 hover:text-gray-600">&times;</button>
+            </div>
+            <div id="modal-error-message"
+                class="hidden mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
+                role="alert">
+                <span class="block sm:inline"></span>
+            </div>
+            <div class="mt-4">
+                <label for="new-option-input" class="block text-sm font-medium text-gray-700">Nama
+                    Departemen</label>
+                <input type="text" id="new-option-input"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div class="mt-4">
+                <label for="dev-desc-name" class="bock text-sm font-medium text-gray-700">Keterangan</label>
+                <input type="text" id="dev-desc-name"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div class="mt-6 flex justify-end space-x-2">
+                <button id="save-option-btn"
+                    class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                    Simpan
+                </button>
+                <button id="cancel-btn"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="position-modal"
+        class="fixed inset-0 z-50 hidden flex items-center justify-center bg-gray-900 bg-opacity-50">
+        <div class="bg-white rounded-lg shadow-xl p-6 w-full max-w-sm mx-4">
+            <div id="modal-position-header" class="flex justify-between items-center border-b pb-2">
+                <h3 class="text-lg font-semibold text-gray-800">Tambah Posisi</h3>
+                <button id="close-modal-position" class="text-gray-400 hover:text-gray-600">&times;</button>
+            </div>
+            <div id="position-error-message"
+                class="hidden mt-4 bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative"
+                role="alert">
+                <span class="block sm:inline"></span>
+            </div>
+            <div class="mt-4">
+                <label for="position-name" class="block text-sm font-medium text-gray-700">Nama
+                    Posisi</label>
+                <input type="text" id="position-name"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div class="mt-4">
+                <label for="position-desc" class="bock text-sm font-medium text-gray-700">Posisi Level</label>
+                <select name="positionLevel" class="form-control" id="position-level">
+                    <option value="">Pilih Level</option>
+                    <option th:each="emp : ${T(net.sf.hannah.appnana.etc.PositionLevel).values()}" th:value="${emp}"
+                        th:text="${emp}">
+                    </option>
+                </select>
+            </div>
+            <div class="mt-4">
+                <label for="position-desc" class="bock text-sm font-medium text-gray-700">Keterangan</label>
+                <input type="text" id="position-desc"
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500">
+            </div>
+            <div class="mt-6 flex justify-end space-x-2">
+                <button id="save-position-btn"
+                    class="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-md shadow-sm hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2">
+                    Simpan
+                </button>
+                <button id="cancel-position"
+                    class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main}, ourScript=~{:: #myscript}, title='Daftar Group')}">
+
+<main>
+    <div class="container">
+        <a th:href="@{/groups/create}" class=" btn-mobile btn-primary">Tambah Group <i class="fa fa-plus"></i></a>
+        <div class="container-header">
+            <h1 class="page-title" th:text="${title}"></h1>
+            <a th:href="@{/groups/create}" class="btn btn-primary">Tambah Group <i class="fa fa-plus"></i></a>
+        </div>
+        <div class="container-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th th:text="#{column.group}"></th>
+                        <th th:text="#{column.name}">Nama</th>
+                        <th>Keterangan</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="item,i : ${items}">
+                        <td th:text="${i.count}" />
+                        <td th:text="${item.name}"></td>
+                        <td th:text="${item.displayName}"></td>
+                        <td th:text="${item.desc}"></td>
+                        <td class="border border-green-700 px-2 py-2 rounded-sm space-x-2">
+
+                            <a th:href="@{/groups/{id}(id=${item.id})}" class="btn-sm btn-info">
+                                <i class="fa fa-search"></i>
+                            </a>
+                            <a href="" class="btn-sm btn-warning">
+                                <i class="fa fa-file-edit"></i>
+                            </a>
+                            <a href="#" class="btn-sm btn-danger">
+                                <i class="fa fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<th:block id="myscript"></th:block>
+
+</html>

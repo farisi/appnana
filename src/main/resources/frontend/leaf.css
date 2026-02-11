@@ -1,0 +1,51 @@
+.app-leaf{
+    @apply bg-green-100  text-green-700;
+}
+
+.app-leaf .container {
+   @apply bg-transparent sm:bg-white lg:bg-white md:bg-white lg:shadow-sm lg:rounded-lg md:shadow-sm md:rounded-lg  lg:shadow-green-300 md:shadow-green-300 p-5;
+}
+
+.app-leaf .container-body {
+    @apply overflow-x-auto hidden md:block;
+}
+
+
+.app-leaf .btn-primary {
+    @apply bg-gradient-to-b from-green-700 to-green-500  border-green-300 text-white shadow-md shadow-green-700;
+}
+
+.app-leaf h1.page-title, .app-leaf div.page-title {
+    @apply  text-green-800;
+}
+
+.app-leaf .sidemenu {
+    @appy bg-gradient-to-b from-green-800 to-green-400 text-white
+}
+
+.app-leaf .sidemenu-item {
+    @apply hover:bg-green-700 hover:mx-2;
+}
+
+.app-leaf .table-striped tbody tr {
+    @apply even:bg-green-200;
+}
+
+.app-leaf thead tr {
+    @apply px-4 border border-white py-3 text-white font-medium;
+}
+
+.app-leaf .form-label {
+    @apply text-green-900 py-2 md:w-64 hidden md:block lg:block;
+}
+
+.form-label-mobile {
+    @apply absolute text-sm text-gray-500 transition-all duration-300 
+                  left-3 top-2 pointer-events-none 
+                   
+                  /* Kelas Saat Fokus (Label Muncul) */
+                  peer-focus:-top-5 
+                  peer-focus:left-0 
+                  peer-focus:text-green-900 
+                  peer-focus:text-sm ;
+}

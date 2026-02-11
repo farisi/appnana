@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout ::  layout(content=~{::main},ourScript=~{::dev-script}, title='Inbox')}">
+
+<body>
+    <main>
+        <div class="container">
+            <div class="container-header">
+                <h1 class="page-title">Inbox</h1>
+            </div>
+            <div class="container-body">
+                <p> Jumlah data <span th:text="${amount}"></span></p>
+                <th:block th:insert="~{/inbox/fragments/table :: inboxTable}"></th:block>
+                <th:block th:insert="~{/inbox/fragments/list :: inboxList}"></th:block>
+            </div>
+        </div>
+    </main>
+</body>
+
+</html>

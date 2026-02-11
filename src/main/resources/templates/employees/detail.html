@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content=~{::main},ourScript=~{:: #dev-script}, title='Detil Pegawai')}">
+
+<body>
+    <main>
+        <div class=" container">
+            <a th:href="@{/employees}" class="btn-mobile btn-primary">Daftar
+                Pegawai <i class="fa fa-list"></i></a>
+            <div class="container-header">
+
+                <h1 class="page-title">Detail Pegawai</h1>
+                <a th:href="@{/employees}" class="btn btn-primary">Daftar
+                    Pegawai <i class="fa fa-list"></i></a>
+            </div>
+
+            <div class="container-body text-black">
+
+                <div class="border border-gray-500 p-2 rounded mb-2">
+                    <div class="flex justify-between ">
+                        <h2 class="font-bold mb-2  text-xl" th:text="#{title.personal_information}">
+                            Informasi Pribadi
+                        </h2>
+                        <a href=""><i class="fa fa-angle-down transform transition duration-200"
+                                id="personal_info"></i></a>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-x-0 md:gap-x-2 gap-y-2" id="personal-info-content">
+                        <div class="font-semibold">Nama Lengkap</div>
+                        <div class="hidden md:block">:</div>
+                        <div th:text="${item.fullname}" class="border-b-1 md:border-b-0"></div>
+
+                        <div class="font-semibold">Alamat</div>
+                        <div class="hidden md:block">:</div>
+                        <div th:text="${item.address}" class="border-b-1 md:border-b-0"></div>
+
+                        <div class="font-semibold">NIK</div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-1 md:border-b-0" th:text="${item.nik}">1106221123290004</div>
+
+                        <div class="font-semibold">Tempat Lahir</div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-1 md:border-b-0" th:text="${item.birthplace}">-</div>
+
+                        <div class="font-semibold">Tanggal Lahir</div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-1 md:border-b-0" th:text="${#temporals.format(item.dob, 'dd-MMM-yyyy')}">-
+                        </div>
+
+                        <div class="font-semibold">Umur</div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-1 md:border-b-0" th:text="${item.age}">-
+                        </div>
+
+                        <div class="font-semibold">Jenis Kelamin</div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-1 md:border-b-0" th:text="${item.sex}">Laki-Laki</div>
+                    </div>
+                </div>
+
+                <div class="border p-2 rounded mb-2">
+                    <h2 class="font-bold mb-2  text-xl" th:text="#{title.contact_information}">Informasi Kontak</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-0 md:gap-x-2 gap-y-1">
+                        <div class=" font-semibold">Email</div>
+                        <div class="hidden md:block">:</div>
+                        <div th:text="${item.email}" class="border-b-2 md:border-b-0"></div>
+                        <div class="font-semibold">Nomor Telpon</div>
+                        <div class="hidden md:block">:</div>
+                        <div th:text="${item.phone}" class="border-b-2 md:border-b-0 "></div>
+                    </div>
+                </div>
+
+                <div class="border p-2 rounded mb-2">
+                    <h2 class="font-bold mb-2 text-xl" th:text="#{title.official_information}"></h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-x-0 md:gap-x-2 gap-y-1">
+                        <div class="font-semibold" th:text="#{label.joinDate}"></div>
+                        <div class="hidden md:block">:</div>
+                        <div class="font-semibold" th:text="${#temporals.format(item.joinAt,'dd-MMM-Y')}"></div>
+                        <div class="font-semibold" th:text="#{label.department}"></div>
+                        <div class="hidden md:block">:</div>
+                        <div class="border-b-2 md:border-b-0" th:text="${item.department.name}"></div>
+                        <div class="font-semibold" th:text="#{label.position}"></div>
+                        <div class="hidden md:block">:</div>
+                        <div class="font-semibold" th:text="${item.position.name}"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="action px-3">
+                <a th:href="@{/employees/{employeeId}/contracts/create(employeeId=${item.id})}"
+                    class="btn btn-primary">Buat Kontrak</a>
+            </div>
+
+            <!-- Mobile: show contracts as cards -->
+            <div class="container-body block sm:hidden">
+                <div class="space-y-2">
+                    <div th:each="e, i : ${item.contracts}" class="border p-3 rounded shadow-sm">
+                        <div class="flex justify-between items-start p-2">
+                            <div>
+                                <div class="font-semibold text-lg" th:text="${e.ct}">Jenis Kontrak</div>
+                                <div class="text-sm text-gray-600">Mulai: <span
+                                        th:text="${#temporals.format(e.startDate,'dd-MMM-YYYY')}"></span></div>
+                                <div class="text-sm text-gray-600">Sampai: <span
+                                        th:text="${#temporals.format(e.endDate,'dd-MMM-YYYY')}"></span></div>
+                                <div class="text-sm font-medium" th:text="${@numUtil.format(e.salary, #locale)}">Rp 0
+                                </div>
+                            </div>
+                            <div class="ml-4 flex-shrink-0">
+                                <a th:href="@{/employees/{employeeId}/contracts/{id}(employeeId=${item.id},id=${e.id})}"
+                                    class="btn-sm btn-warning">
+                                    <i class="fa fa-file-edit"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Desktop / tablet: keep table visible on sm+ -->
+            <div class="container-body hidden sm:block">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Jenis Kontrak</th>
+                            <th>Mulai</th>
+                            <th>Sampai</th>
+                            <th>Gaji</th>
+                            <th>#</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="e,i : ${item.contracts}">
+                            <td th:text="${e.ct}"></td>
+                            <td th:text="${#temporals.format(e.startDate,'dd-MMM-y')}"></td>
+                            <td th:text="${#temporals.format(e.endDate, 'dd-MMM-y')}"></td>
+                            <td th:text="${@numUtil.format(e.salary, #locale)}"></td>
+                            <td class=" py-3">
+                                <a th:href="@{/employees/{employeeId}/contracts/{id}(employeeId=${item.id},id=${e.id})}"
+                                    class="btn-sm btn-warning">
+                                    <i class="fa fa-file-edit"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+    <th:block id="dev-script">
+        <script>
+
+
+        </script>
+    </th:block>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content = ~{::main}, ourScript=~{::#approval-script}, title='Daftar Approval')}">
+
+<main>
+    <h2 th:text="'Approval Instance #' + ${instance.id}"></h2>
+    <p>Status: <b th:text="${instance.status}"></b></p>
+
+    <hr>
+
+    <h3>Riwayat Approval</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Step</th>
+                <th>Assigned Approver</th>
+                <th>Actual Approver</th>
+                <th>Action</th>
+                <th>Note</th>
+                <th>Responded At</th>
+            </tr>
+            <tr th:each="h : ${histories}">
+                <td th:text="${h.stepOrder}"></td>
+                <td th:text="${h.assignedApproverId}"></td>
+                <td th:text="${h.actualApproverId}"></td>
+                <td th:text="${h.action}"></td>
+                <td th:text="${h.note}"></td>
+                <td th:text="${h.respondedAt}"></td>
+            </tr>
+    </table>
+
+    <hr>
+
+    <form th:action="@{'/approval/' + ${instance.id} + '/action'}" method="post">
+        <textarea name="note" placeholder="Tambahkan catatan..."></textarea><br>
+        <button type="submit" name="action" value="APPROVED">Approve</button>
+        <button type="submit" name="action" value="REJECTED">Reject</button>
+    </form>
+
+</main>
+
+</html>

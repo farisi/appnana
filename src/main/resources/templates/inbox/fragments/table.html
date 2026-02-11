@@ -1,0 +1,24 @@
+<div th:fragment="inboxTable">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Tipe</th>
+                <th>Pengaju</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item,i : ${items}">
+                <td th:text="${i.count}"></td>
+                <td th:text="${item.entityType}"></td>
+                <td th:text="${item.applicant.fullname}"></td>
+                <td th:text="${#temporals.format(item.createdAt,'d-MMM-y')}"></td>
+                <td>
+                    <a th:href="@{/approval/{id}/details(id=${item.id})}" class="btn btn-info">Lihat</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>

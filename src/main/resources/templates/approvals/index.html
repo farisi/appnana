@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(content = ~{::main}, ourScript=~{::#approval-script}, title='Daftar Approval')}">
+
+<main>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="container-header">
+            <h1 class="font-semibold text-xl">Daftar Pengajuan Cuti / Approval</h1>
+        </div>
+
+        <!-- ALERT SUCCESS -->
+        <div class="bg-green-200 text-green-900 py-2 px-4 mb-6 rounded" th:if="${success}" th:text="${success}">
+        </div>
+
+        <!-- TABLE DESKTOP -->
+        <div class="container-body overflow-x-auto">
+            <table class="table table-striped w-full">
+                <thead>
+                    <tr>
+                        <th class="border border-white py-3">No</th>
+                        <th class="border border-white py-3">Nama Karyawan</th>
+                        <th class="border border-white py-3">Tipe Cuti</th>
+                        <th class="border border-white py-3">Tanggal Mulai</th>
+                        <th class="border border-white py-3">Tanggal Selesai</th>
+                        <th class="border border-white py-3">Status</th>
+                        <th class="border border-white py-3 text-right">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                </tbody>
+            </table>
+
+            <!-- MOBILE CARD VIEW -->
+            <div th:each="item, i : ${approvals}" class="bg-white p-4 my-4 rounded-lg shadow-md md:hidden lg:hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <div>
+                        <span class="font-bold text-lg" th:text="${item.employee.name}"></span>
+                        <p class="text-sm text-gray-600" th:text="${item.leaveType}"></p>
+                    </div>
+                    <div class="flex gap-1">
+                        <a th:href="@{/approvals/{id}/approve(id=${item.id})}"
+                            class="bg-green-600 text-white px-2 py-1 rounded">
+                            <i class="fa fa-check"></i>
+                        </a>
+                        <a th:href="@{/approvals/{id}/reject(id=${item.id})}"
+                            class="bg-red-600 text-white px-2 py-1 rounded">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="text-sm text-gray-600">
+                    <div>
+                        <span class="font-semibold">Periode: </span>
+                        <span
+                            th:text="${#temporals.format(item.startDate, 'dd MMM yyyy')} + ' - ' + ${#temporals.format(item.endDate, 'dd MMM yyyy')}"></span>
+                    </div>
+                    <div>
+                        <span class="font-semibold">Status: </span>
+                        <span th:text="${item.status}"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGINATION -->
+            <div class="flex flex-row justify-between mt-4 gap-1" th:if="${approvals.totalPages > 1}">
+                <span class="ml-2 font-semibold py-2">
+                    Menampilkan dari total data
+                </span>
+
+                <div class="flex flex-row py-2 gap-1">
+                    <div class="border border-green-700 px-2 py-2 rounded-sm">
+                        <a th:href="@{/approvals(page=0)}" th:unless="${approvals.first}"
+                            class="font-semibold block h-full">
+                            &lt; Sebelumnya
+                        </a>
+                        <span th:if="${approvals.first}" class="font-semibold block h-full text-gray-600">
+                            &lt; Sebelumnya
+                        </span>
+                    </div>
+
+                    <a th:href="@{/approvals(page=${i})}"
+                        th:each="i : ${#numbers.sequence(0, approvals.totalPages - 1)}"
+                        th:class="'px-3 py-2 font-bold block h-full border border-green-800' + ${approvals.number==i ? ' bg-green-500 text-white' : 'bg-white text-green-700'}"
+                        th:text="${i+1}">
+                    </a>
+
+                    <div class="border border-green-700 px-2 py-2 rounded-sm">
+                        <a th:href="@{/approvals(page=${approvals.totalPages - 1})}" th:unless="${approvals.last}"
+                            class="font-semibold block h-full">
+                            Selanjutnya &gt;
+                        </a>
+                        <span th:if="${approvals.last}" class="font-semibold block h-full text-gray-600">
+                            Selanjutnya &gt;
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- OPTIONAL SCRIPT -->
+<script id="approval-script" type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function () {
+        console.log("Halaman Approval dimuat...");
+    });
+</script>
+
+</html>

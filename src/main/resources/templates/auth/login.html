@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns="https://www.thymeleaf.org">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/http; charset=UTF-8" />
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Login Human Resource Managemen</title>
+
+    <link th:href="@{/webjars/font-awesome/6.5.1/css/all.min.css}" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="bg-green-100 ">
+    <div class="flex justify-center min-h-screen items-center">
+
+
+        <form th:action="@{/login}" method="post" class="w-full max-w-lg p-8 bg-white rounded-lg shadow-lg">
+            <p class="error text-center bg-red-100 border-red-700 rounded-md mb-4" th:if="${errorMsg}">
+                Email atau password kamu salah
+            </p>
+
+            <p class="error text-center bg-green-100 border-green-700 rounded-md mb-4" th:if="${msg}" th:text="${msg}">
+                Email atau password kamu salah
+            </p>
+
+            <h1 class="text-center mb-3 font-bold text-2xl">Silahkan Log In</h1>
+
+            <div th:if="${param.error}" class="mb-2"></div>
+            <div th:if="${param.logout}" class="mb-2"></div>
+
+            <div class="flex flex-2 mb-2">
+                <label for="username" class="w-54">Nama pengguna</label>
+                <div class="w-full">
+                    <input type="text" name="username" class="border border-green-700 rounded-md w-full px-2">
+                </div>
+
+            </div>
+
+            <div class="flex flex-2 mb-2">
+                <label for="passowrd" class="w-54">Sandi</label>
+                <div class="w-full">
+                    <input type="password" name="password" class="border border-green-700 rounded-md w-full px-2">
+                </div>
+            </div>
+            <div class="flex mb-2">
+                <div class="w-38"></div>
+                <button
+                    class="border border-green-700 rounded-md px-3 py-1 bg-green-900 text-white font-medium mr-2">Login</button>
+                Atau
+            </div>
+            <p class="ml-10">
+                Klik <a href="" class="text-green-700 font-semibold">di sini</a> jika lupa dengan nama pengguna atau
+                sandi
+            </p>
+        </form>
+
+    </div>
+
+</body>
+
+</html>
